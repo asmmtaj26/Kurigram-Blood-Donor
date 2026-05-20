@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Kurigram Blood Donor Network</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f5f7fb;
+      color:#222;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      width:100%;
+      background:#fff;
+      padding:18px 7%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 15px rgba(0,0,0,0.06);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#d90429;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#333;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      color:#d90429;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:90vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:50px 7%;
+
+      background:
+      linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+      url('https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=1400&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      color:white;
+    }
+
+    .hero-content{
+      max-width:850px;
+    }
+
+    .hero h1{
+      font-size:60px;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero p{
+      font-size:18px;
+      line-height:1.8;
+      opacity:.95;
+      margin-bottom:35px;
+    }
+
+    .hero-btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:#ef233c;
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    .hero-btn:hover{
+      background:#d90429;
+      transform:translateY(-3px);
+    }
+
+    /* SEARCH */
+
+    .search-section{
+      padding:60px 7% 20px;
+    }
+
+    .search-box{
+      background:#fff;
+      padding:25px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .search-box input,
+    .search-box select{
+      padding:14px 18px;
+      border:1px solid #ddd;
+      border-radius:12px;
+      outline:none;
+      min-width:250px;
+      font-size:15px;
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      margin-top:40px;
+      margin-bottom:40px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#d90429;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+    }
+
+    /* DONOR GRID */
+
+    .donor-container{
+      padding:0 7% 80px;
+
+      display:grid;
+
+      grid-template-columns:repeat(2,1fr);
+
+      gap:30px;
+    }
+
+    /* DONOR CARD */
+
+    .donor-card{
+      background:#fff;
+      border-radius:22px;
+      overflow:hidden;
+      position:relative;
+
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+      transition:.3s;
+
+      display:flex;
+      flex-direction:column;
+
+      height:100%;
+    }
+
+    .donor-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .blood-group{
+      position:absolute;
+      top:20px;
+      right:20px;
+
+      width:65px;
+      height:65px;
+
+      border-radius:50%;
+
+      background:#ef233c;
+      color:white;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      font-weight:700;
+      font-size:20px;
+
+      box-shadow:0 5px 15px rgba(239,35,60,.4);
+    }
+
+    .card-header{
+      background:linear-gradient(135deg,#ef233c,#d90429);
+      color:white;
+      padding:35px 30px 20px;
+    }
+
+    .card-header h3{
+      font-size:26px;
+      margin-bottom:8px;
+    }
+
+    .card-header p{
+      opacity:.9;
+      font-size:15px;
+    }
+
+    .card-body{
+      padding:30px;
+
+      display:flex;
+      flex-direction:column;
+
+      flex:1;
+    }
+
+    .info{
+      display:flex;
+      gap:10px;
+      margin-bottom:15px;
+      line-height:1.6;
+    }
+
+    .label{
+      min-width:95px;
+      font-weight:600;
+      color:#d90429;
+    }
+
+    .availability{
+      margin-top:15px;
+      padding:14px;
+      border-radius:12px;
+
+      background:#edf7ed;
+      color:#1b5e20;
+
+      font-size:14px;
+      font-weight:500;
+    }
+
+    .danger{
+      background:#fff3f3;
+      color:#c62828;
+    }
+
+    .call-btn{
+      margin-top:auto;
+
+      display:block;
+      width:100%;
+
+      text-align:center;
+      text-decoration:none;
+
+      background:#ef233c;
+      color:white;
+
+      padding:15px;
+      border-radius:12px;
+
+      font-weight:600;
+
+      transition:.3s;
+    }
+
+    .call-btn:hover{
+      background:#d90429;
+    }
+
+    /* ABOUT */
+
+    .about{
+      background:#fff;
+      padding:90px 7%;
+      text-align:center;
+    }
+
+    .about h2{
+      font-size:42px;
+      color:#d90429;
+      margin-bottom:20px;
+    }
+
+    .about p{
+      max-width:900px;
+      margin:auto;
+      line-height:2;
+      color:#555;
+      font-size:17px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    footer p{
+      opacity:.8;
+    }
+
+    /* TABLET */
+
+    @media(max-width:992px){
+
+      .donor-container{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .navbar{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .nav-links{
+        gap:18px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h1{
+        font-size:38px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .section-title h2{
+        font-size:32px;
+      }
+
+      .card-header h3{
+        font-size:22px;
+      }
+
+      .search-box{
+        flex-direction:column;
+      }
+
+      .search-box input,
+      .search-box select{
+        width:100%;
+      }
+
+      .donor-container{
+        grid-template-columns:1fr;
+        padding:0 5% 60px;
+      }
+
+      .donor-card{
+        width:100%;
+        max-width:420px;
+        margin:auto;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">Kurigram Blood Donor</div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#donors">Donors</a>
+      <a href="#about">About</a>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Find Blood Donors in Kurigram Instantly</h1>
+
+      <p>
+        A modern and emergency-friendly blood donor platform designed to help
+        patients quickly connect with blood donors in Kurigram District.
+      </p>
+
+      <a href="#donors" class="hero-btn">Find Donors</a>
+
+    </div>
+
+  </section>
+
+  <!-- SEARCH -->
+
+  <section class="search-section">
+
+    <div class="search-box">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by name or location">
+
+      <select id="bloodFilter">
+        <option value="">All Blood Groups</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+      </select>
+
+    </div>
+
+  </section>
+
+  <!-- TITLE -->
+
+  <div class="section-title" id="donors">
+
+    <h2>Available Blood Donors</h2>
+
+    <p>
+      Verified donor information from Kurigram District
+    </p>
+
+  </div>
+
+  <!-- DONOR GRID -->
+
+  <section class="donor-container" id="donorList">
+
+    <!-- DONOR 1 -->
+
+    <div class="donor-card" data-group="AB+" data-location="Kurigram Sadar">
+
+      <div class="blood-group">AB+</div>
+
+      <div class="card-header">
+        <h3>ASM TAJ</h3>
+        <p>Kurigram Sadar, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01300104926</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>20 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability">
+          Available for donation and can travel anywhere in Kurigram.
+        </div>
+
+        <a href="tel:01300104926" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- DONOR 2 -->
+
+    <div class="donor-card" data-group="B+" data-location="Ulipur">
+
+      <div class="blood-group">B+</div>
+
+      <div class="card-header">
+        <h3>Md Sajadul Islam</h3>
+        <p>Ulipur, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01738250950</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>21 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability">
+          Available and can travel within his area.
+        </div>
+
+        <a href="tel:01738250950" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- DONOR 3 -->
+
+    <div class="donor-card" data-group="A+" data-location="Kurigram Sadar">
+
+      <div class="blood-group">A+</div>
+
+      <div class="card-header">
+        <h3>Abu Sayeed Ahomad Sani</h3>
+        <p>Kurigram Sadar, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01568555003</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>21 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability">
+          Available and can travel anywhere nearby.
+        </div>
+
+        <a href="tel:01568555003" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- DONOR 4 -->
+
+    <div class="donor-card" data-group="B+" data-location="Phulbari">
+
+      <div class="blood-group">B+</div>
+
+      <div class="card-header">
+        <h3>Naim</h3>
+        <p>Phulbari, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01328721350</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>20 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability">
+          Available and can travel anywhere in Kurigram.
+        </div>
+
+        <a href="tel:01328721350" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- DONOR 5 -->
+
+    <div class="donor-card" data-group="O-" data-location="Kurigram Sadar">
+
+      <div class="blood-group">O-</div>
+
+      <div class="card-header">
+        <h3>Abu Bakkar</h3>
+        <p>Kurigram Sadar, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01836321292</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>19 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability danger">
+          Emergency donations only.
+        </div>
+
+        <a href="tel:01836321292" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- DONOR 6 -->
+
+    <div class="donor-card" data-group="A+" data-location="Kurigram Sadar">
+
+      <div class="blood-group">A+</div>
+
+      <div class="card-header">
+        <h3>Chinmoy Kumar Rokshit</h3>
+        <p>Kurigram Sadar, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01774842204</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>19 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>Diabetes</div>
+        </div>
+
+        <div class="availability">
+          Available and can travel nearby.
+        </div>
+
+        <a href="tel:01774842204" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- DONOR 7 -->
+
+    <div class="donor-card" data-group="B+" data-location="Kurigram Sadar">
+
+      <div class="blood-group">B+</div>
+
+      <div class="card-header">
+        <h3>Abu Sayeed Muhammad Saad</h3>
+        <p>Kurigram Sadar, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01521768389</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>21 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability">
+          Available and can travel anywhere nearby.
+        </div>
+
+        <a href="tel:01521768389" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+      <!-- DONOR 8 -->
+
+    <div class="donor-card" data-group="B+" data-location="Kurigram Sadar">
+
+      <div class="blood-group">B+</div>
+
+      <div class="card-header">
+        <h3>Md Rifat hassan</h3>
+        <p>Kurigram Sadar, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01336719671</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>21 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability">
+          Available and can travel anywhere nearby.
+        </div>
+
+        <a href="tel:01336719671" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- DONOR 9 -->
+
+    <div class="donor-card" data-group="A+" data-location="Kurigram Sadar">
+
+      <div class="blood-group">A+</div>
+
+      <div class="card-header">
+        <h3>Amir rahman mahadi</h3>
+        <p>Kurigram Sadar, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01950083123</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>20 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability">
+          Available and can travel anywhere nearby.
+        </div>
+
+        <a href="tel:01950083123" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+
+
+        <!-- DONOR 9 -->
+
+    <div class="donor-card" data-group="AB-" data-location="Kurigram Sadar">
+
+      <div class="blood-group">AB-</div>
+
+      <div class="card-header">
+        <h3>Jubayer Ahmed</h3>
+        <p>Kurigram Sadar, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01331565381</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>19 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability danger">
+          Emergency donations only.
+        </div>
+
+        <a href="tel:01331565381" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+
+
+
+
+        <!-- DONOR 10 -->
+
+    <div class="donor-card" data-group="O-" data-location="Kurigram Sadar">
+
+      <div class="blood-group">O-</div>
+
+      <div class="card-header">
+        <h3>******</h3>
+        <p>Kurigram Sadar, Kurigram</p>
+      </div>
+
+      <div class="card-body">
+
+        <div class="info">
+          <div class="label">Phone:</div>
+          <div>01700000000</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Age:</div>
+          <div>19 Years</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Gender:</div>
+          <div>Male</div>
+        </div>
+
+        <div class="info">
+          <div class="label">Health:</div>
+          <div>No Health Issues</div>
+        </div>
+
+        <div class="availability danger">
+          Emergency donations only.
+        </div>
+
+        <a href="tel:01700000000" class="call-btn">
+          Call Donor
+        </a>
+
+      </div>
+
+    </div>
+
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+
+    <h2>About This Platform</h2>
+
+    <p>
+      Kurigram Blood Donor Network is a community-driven emergency blood donor
+      platform designed to connect blood donors and patients quickly and efficiently.
+      This website helps people find donors based on blood group and location
+      during emergencies.
+    </p>
+
+  </section>
+
+  <!-- FOOTER -->
+
+<footer>
+  <p>
+    © 2026 Kurigram Blood Donor Network | Designed & Developed by ASM TAJ
+  </p>
+</footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    const searchInput =
+    document.getElementById("searchInput");
+
+    const bloodFilter =
+    document.getElementById("bloodFilter");
+
+    const donorCards =
+    document.querySelectorAll(".donor-card");
+
+    function filterDonors(){
+
+      const searchValue =
+      searchInput.value.toLowerCase();
+
+      const bloodValue =
+      bloodFilter.value;
+
+      donorCards.forEach(card => {
+
+        const name =
+        card.querySelector("h3")
+        .innerText
+        .toLowerCase();
+
+        const location =
+        card.dataset.location
+        .toLowerCase();
+
+        const group =
+        card.dataset.group;
+
+        const matchSearch =
+        name.includes(searchValue) ||
+        location.includes(searchValue);
+
+        const matchBlood =
+        bloodValue === "" ||
+        group === bloodValue;
+
+        if(matchSearch && matchBlood){
+          card.style.display = "flex";
+        }
+        else{
+          card.style.display = "none";
+        }
+
+      });
+
+    }
+
+    searchInput.addEventListener(
+      "keyup",
+      filterDonors
+    );
+
+    bloodFilter.addEventListener(
+      "change",
+      filterDonors
+    );
+
+  </script>
+
+</body>
+
+</html>
